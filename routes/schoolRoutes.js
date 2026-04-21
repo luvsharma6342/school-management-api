@@ -1,6 +1,6 @@
 import express from "express";
 const router = express.Router();
-import  db from "../db.js";
+import db from "../db.js";
 
 function getDistance(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -62,6 +62,10 @@ router.get("/listSchools", (req, res) => {
 
     res.json(sorted);
   });
+});
+
+router.get("/", (req, res) => {
+  res.json({ message: "API Running" });
 });
 
 export default router;
